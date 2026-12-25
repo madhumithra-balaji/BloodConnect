@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Cache files
+clean--force/
+.npm/
+.cache/
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
