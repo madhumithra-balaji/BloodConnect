@@ -1,4 +1,4 @@
-```jsx
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
@@ -13,15 +13,8 @@ function ForgotPassword() {
 
   const handleResetRequest = async (e) => {
     e.preventDefault();
-
     setMessage("");
     setIsError(false);
-
-    if (!email.trim()) {
-      setMessage("Please enter your registered email address.");
-      setIsError(true);
-      return;
-    }
 
     try {
       setLoading(true);
@@ -34,17 +27,11 @@ function ForgotPassword() {
         }
       );
 
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
 
-      setMessage(
-        "Password reset link sent! Please check your email."
-      );
+      setMessage("Password reset link sent! Please check your email.");
     } catch (error) {
-      setMessage(
-        error.message || "Something went wrong. Please try again."
-      );
+      setMessage(error.message || "Something went wrong. Please try again.");
       setIsError(true);
     } finally {
       setLoading(false);
@@ -60,10 +47,7 @@ function ForgotPassword() {
         </div>
 
         <div className="brand-content">
-          <span className="eyebrow">
-            ACCOUNT RECOVERY
-          </span>
-
+          <span className="eyebrow">ACCOUNT RECOVERY</span>
           <h1>
             A fresh start
             <br />
@@ -71,7 +55,6 @@ function ForgotPassword() {
             <br />
             one step away.
           </h1>
-
           <p>
             Don't worry. We'll help you securely recover
             access to your BloodConnect account.
@@ -89,18 +72,11 @@ function ForgotPassword() {
 
       <section className="form-panel">
         <div className="form-wrapper">
-
-          <div className="mobile-brand">
-            ✚ BloodConnect
-          </div>
+          <div className="mobile-brand">✚ BloodConnect</div>
 
           <div className="form-heading">
-            <span className="welcome-label">
-              FORGOT PASSWORD
-            </span>
-
+            <span className="welcome-label">FORGOT PASSWORD</span>
             <h2>Reset your password</h2>
-
             <p>
               Enter your registered email address.
               We'll send you a password reset link.
@@ -109,10 +85,7 @@ function ForgotPassword() {
 
           <form onSubmit={handleResetRequest}>
             <div className="input-group">
-              <label htmlFor="reset-email">
-                Email address
-              </label>
-
+              <label htmlFor="reset-email">Email address</label>
               <input
                 id="reset-email"
                 type="email"
@@ -147,11 +120,7 @@ function ForgotPassword() {
 
           <div className="signup-text">
             Remember your password?
-
-            <button
-              type="button"
-              onClick={() => navigate("/")}
-            >
+            <button type="button" onClick={() => navigate("/")}>
               Back to Sign In
             </button>
           </div>
@@ -160,7 +129,6 @@ function ForgotPassword() {
             <span>♧</span>
             Your account security matters to us.
           </div>
-
         </div>
       </section>
     </main>
@@ -168,4 +136,3 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword;
-```
