@@ -1,4 +1,4 @@
-
+```jsx
 import { useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useNavigate } from "react-router-dom";
@@ -17,19 +17,20 @@ function ForgotPassword() {
     try {
       setLoading(true);
 
- const { error } = await supabase.auth.resetPasswordForEmail(
-  email.trim(),
-  {
-    redirectTo: "http://192.168.1.19:5173/reset-password",
-  }
-);
+      const { error } =
+        await supabase.auth.resetPasswordForEmail(
+          email.trim(),
+          {
+            redirectTo:
+              "https://blood-connect-beige-chi.vercel.app/reset-password",
+          }
+        );
 
       if (error) throw error;
 
       setMessage(
         "Password reset link sent! Please check your email."
       );
-
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -75,7 +76,6 @@ function ForgotPassword() {
 
       <section className="form-panel">
         <div className="form-wrapper">
-
           <div className="mobile-brand">
             ✚ BloodConnect
           </div>
@@ -137,7 +137,6 @@ function ForgotPassword() {
             <span>♧</span>
             Your account security matters to us.
           </div>
-
         </div>
       </section>
     </main>
@@ -145,3 +144,4 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword;
+```
